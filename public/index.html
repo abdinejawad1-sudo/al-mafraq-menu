@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Grill house|Menu</title>
+<meta name="theme-color" content="#0A0908">
+<meta name="description" content="المفرق — امسح، تصفح، اطلب. سندويشات مشوية، برغر، وجبات ومشروبات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<!-- ============ SVG ICON DEFS ============ -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="i-star" viewBox="0 0 100 100"><g><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="20" y1="20" x2="15.6" y2="15.6"/></g></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2.2l1 3M6.2 7l2 9.6h9.8L20.4 7H6.2z"/><circle cx="9.5" cy="20.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="16.5" cy="20.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></g></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4 12l6 6L20 6"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5A9.5 9.5 0 003.4 16.6L2 21.9l5.5-1.4A9.5 9.5 0 1012 2.5zm0 1.7a7.8 7.8 0 016.6 12 7.8 7.8 0 01-11.9 2.3l-.3-.2-3.2.8.9-3.1-.2-.3A7.8 7.8 0 0112 4.2zm-3 3.5c-.2 0-.5 0-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.1 1.8 2.9 4.5 4 2.2.9 2.7.7 3.1.7.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4-.3-.1-1.9-.9-2.2-1s-.5-.2-.7.2c-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.6-1.9-1.7-2.2-.2-.3 0-.5.1-.6.1-.2.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5S9.5 8 9.2 7.8c-.3-.1-.6-.1-.8-.1z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></g></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-plate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.7"/><circle cx="12" cy="12" r="4"/></g></symbol>
+</defs>
+</svg>
+
+<div id="app">
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button class="back-btn" id="backBtn" aria-label="رجوع"><svg><use href="#i-back"/></svg></button>
+      <div class="brand" id="brandBlock">
+        <div class="brand-mark"><svg class="mark" viewBox="0 0 100 100"><use href="#i-star"/></svg></div>
+        <div class="brand-text">
+          <span class="name">Grill house</span>
+          <span class="sub">snack & meals</span>
+        </div>
+      </div>
+      <h1 class="topbar-title" id="topbarTitle">Grill house</h1>
+      <div class="table-pill" id="tablePill"></div>
+      <button class="icon-btn" id="searchToggle" aria-label="بحث"><svg><use href="#i-search"/></svg></button>
+    </div>
+    <div class="container">
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-field">
+          <svg><use href="#i-search"/></svg>
+          <input id="searchInput" type="text" placeholder="ابحث في القائمة — شاورما، بطاطا، جبنة…" autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HOME VIEW ============ -->
+  <main class="view active" id="view-home">
+    <div class="container">
+
+      <!-- ===== منطقة الترحيب مع اللوجو ===== -->
+      <div id="homeIntro">
+        <div class="welcome-strip">
+          <!-- لوجو المحل بشكل دائري واحترافي -->
+          <div class="welcome-logo-wrapper">
+            <img src="logo-bg.png" alt="المفرق - شعار المحل" loading="lazy">
+          </div>
+          
+          <h1>Grill house</h1>
+         
+          <div class="status-row">
+            <span class="dot-live"></span>
+            <span>مفتوح الآن</span>
+            <span>·</span>
+            <span>المطبخ يغلق الساعة ١٢:٠٠ صباحاً</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== اختيارات الشيف ===== -->
+      <div class="section-head">
+        <h2>اختيارات الشيف</h2>
+        <span class="count">الأكثر طلباً</span>
+      </div>
+      <div class="picks-scroll" id="picksScroll">
+        <!-- يتم ملؤها بواسطة JavaScript -->
+      </div>
+
+      <!-- ===== نتائج البحث ===== -->
+      <div id="searchResultsWrap" style="display:none;">
+        <p class="results-label" id="resultsLabel"></p>
+        <div id="searchResultsList"></div>
+      </div>
+
+      <!-- ===== القائمة الكاملة ===== -->
+      <div id="homeCategories">
+        <div class="section-head">  
+          <h2>القائمة الكاملة</h2>
+          <span class="count" id="catCount"></span>
+        </div>
+        <div class="cat-grid" id="catGrid">
+          <!-- يتم ملؤها بواسطة JavaScript -->
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="mark"><svg class="mark" viewBox="0 0 100 100"><use href="#i-star"/></svg></div>
+        <p>Designed & Developed by Jawad Abdine</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ============ CATEGORY VIEW ============ -->
+  <main class="view" id="view-category">
+    <div class="container">
+      <p class="cat-tagline" id="catTagline"></p>
+      <div class="subcat-tabs" id="subcatTabs"></div>
+      <div id="productListWrap"></div>
+    </div>
+  </main>
+
+</div>
+<!-- ============ WELCOME POPUP - جديدنا بروستد ============ -->
+<div class="overlay" id="welcomeOverlay">
+  <div class="welcome-card">
+    <button class="wc-close" id="welcomeClose" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+    <div class="wc-thumb thumb">
+      <img src="/images/products/crispy-chicken.jpg" alt="بروستد" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+    <div class="wc-body">
+      <span class="eyebrow">🔥 جديدنا</span>
+      <h3>بروستد</h3>
+      <p class="ds">دجاج مقرمش طازج، متبل بخلطة سرية من البهارات، مقلي حتى الذهبية المقرمشة. يقدم مع بطاطا مقلية، صوص الثوم، ومخلل.</p>
+      <div class="wc-row">
+        <span class="wc-price">6.50$</span>
+        <button class="wc-cta" id="welcomeCta">📋 اكتشف القائمة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRODUCT SHEET ============ -->
+<div class="overlay" id="productOverlay">
+  <div class="sheet" id="productSheet">
+    <button class="sheet-close" id="productClose" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+    <div class="sheet-scroll">
+      <div class="sheet-handle"></div>
+      <div class="p-hero" id="pHero">
+        <img id="pImage" src="" alt="صورة المنتج" style="display:none;width:100%;height:100%;object-fit:cover;">
+        <svg id="pHeroIcon" style="width:30%;height:30%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);"><use href="#i-plate"/></svg>
+      </div>
+      <div class="p-body">
+        <h2 id="pName">اسم المنتج</h2>
+        <p class="ds" id="pDesc">وصف المنتج</p>
+        <div id="pOptions" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;"></div>
+      </div>
+      <div class="p-section" id="pSizeSection" style="display:none;">
+        <span class="lbl">📏 اختر الحجم:</span>
+        <div class="size-grid" id="pSizeGrid"></div>
+      </div>
+      <div class="p-section" id="pExtraSection">
+        <span class="lbl">🧂 إضافات:</span>
+        <div id="pExtraList"></div>
+      </div>
+      <div class="qty-row">
+        <span class="lbl">الكمية</span>
+        <div class="stepper">
+          <button id="pQtyMinus" aria-label="تقليل الكمية"><svg style="width:14px;height:14px"><use href="#i-minus"/></svg></button>
+          <span id="pQtyVal">1</span>
+          <button id="pQtyPlus" aria-label="زيادة الكمية"><svg style="width:14px;height:14px"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div style="height:14px"></div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-primary" id="pAddCart">🛒 أضف إلى السلة — <span class="amt" id="pTotalAmt">$0.00</span></button>
+      <button class="btn btn-outline" id="pOrderNow">اطلب الآن</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART SHEET ============ -->
+<div class="overlay" id="cartOverlay">
+  <div class="sheet" id="cartSheet">
+    <button class="sheet-close" id="cartClose" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+    <div class="sheet-scroll">
+      <div class="sheet-handle"></div>
+      <div class="cart-head">
+        <h2>طلبك</h2>
+        <span class="n" id="cartCountLabel">0 عناصر</span>
+      </div>
+      <div id="cartBody"></div>
+    </div>
+    <div class="sheet-footer" id="cartFooter" style="display:none;">
+      <button class="btn btn-whatsapp" id="whatsappBtn"><svg><use href="#i-whatsapp"/></svg> اطلب عبر واتساب</button>
+      <button class="btn btn-primary" id="placeOrderBtn">أرسل الطلب — <span class="amt" id="cartTotalAmt">$0.00</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART FAB BAR ============ -->
+<div class="cart-bar" id="cartBar">
+  <div class="cart-bar-inner" id="cartBarInner">
+    <div class="cbi-left">
+      <span class="cbi-badge" id="cbiBadge">0</span>
+      <span class="lbl">عرض الطلب</span>
+    </div>
+    <div class="cbi-right"><span id="cbiTotal">$0.00</span><svg><use href="#i-chevron"/></svg></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg><use href="#i-check"/></svg><span id="toastMsg">أضيف إلى السلة</span></div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
