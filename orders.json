@@ -1,0 +1,164 @@
+[
+  {
+    "orderId": "AM-MT06Z0A5",
+    "tableNumber": null,
+    "items": [
+      {
+        "productId": "sh1",
+        "name": "شاورما دجاج",
+        "sizeLabel": "كبير",
+        "extras": [],
+        "qty": 6,
+        "unitPrice": 6,
+        "lineTotal": 36
+      }
+    ],
+    "subtotal": 36,
+    "total": 36,
+    "createdAt": "2026-08-19T14:33:28.878Z"
+  },
+  {
+    "orderId": "AM-MT2PUM5J",
+    "tableNumber": null,
+    "items": [
+      {
+        "productId": "bb2",
+        "name": "برغر بالجبنة",
+        "sizeLabel": "عادي",
+        "extras": [],
+        "qty": 1,
+        "unitPrice": 5.5,
+        "lineTotal": 5.5
+      }
+    ],
+    "subtotal": 5.5,
+    "total": 5.5,
+    "createdAt": "2026-08-21T08:57:29.000Z"
+  },
+  {
+    "orderId": "AM-MT2PUU81",
+    "tableNumber": null,
+    "items": [
+      {
+        "productId": "bb2",
+        "name": "برغر بالجبنة",
+        "sizeLabel": "عادي",
+        "extras": [],
+        "qty": 1,
+        "unitPrice": 5.5,
+        "lineTotal": 5.5
+      }
+    ],
+    "subtotal": 5.5,
+    "total": 5.5,
+    "createdAt": "2026-08-21T08:57:39.458Z"
+  },
+  {
+    "orderId": "AM-MT2Q726L",
+    "tableNumber": null,
+    "items": [
+      {
+        "productId": "sh1",
+        "name": "شاورما دجاج",
+        "sizeLabel": "صغير",
+        "extras": [],
+        "qty": 1,
+        "unitPrice": 4,
+        "lineTotal": 4
+      }
+    ],
+    "subtotal": 4,
+    "total": 4,
+    "createdAt": "2026-08-21T09:07:09.646Z"
+  },
+  {
+    "orderId": "AM-MT2Q7LSX",
+    "tableNumber": null,
+    "items": [
+      {
+        "productId": "sh1",
+        "name": "شاورما دجاج",
+        "sizeLabel": "صغير",
+        "extras": [],
+        "qty": 1,
+        "unitPrice": 4,
+        "lineTotal": 4
+      }
+    ],
+    "subtotal": 4,
+    "total": 4,
+    "createdAt": "2026-08-21T09:07:35.073Z"
+  },
+  {
+    "orderId": "AM-MT2Q8J2P",
+    "tableNumber": null,
+    "items": [
+      {
+        "productId": "sh1",
+        "name": "شاورما دجاج",
+        "sizeLabel": "صغير",
+        "extras": [],
+        "qty": 1,
+        "unitPrice": 4,
+        "lineTotal": 4
+      }
+    ],
+    "subtotal": 4,
+    "total": 4,
+    "createdAt": "2026-08-21T09:08:18.193Z"
+  },
+  {
+    "orderId": "AM-MT2Q9H8A",
+    "tableNumber": null,
+    "items": [
+      {
+        "productId": "sh1",
+        "name": "شاورما دجاج",
+        "sizeLabel": "صغير",
+        "extras": [],
+        "qty": 1,
+        "unitPrice": 4,
+        "lineTotal": 4
+      }
+    ],
+    "subtotal": 4,
+    "total": 4,
+    "createdAt": "2026-08-21T09:09:02.458Z"
+  },
+  {
+    "orderId": "AM-MT2Q9WVH",
+    "tableNumber": null,
+    "items": [
+      {
+        "productId": "sh1",
+        "name": "شاورما دجاج",
+        "sizeLabel": "صغير",
+        "extras": [],
+        "qty": 1,
+        "unitPrice": 4,
+        "lineTotal": 4
+      }
+    ],
+    "subtotal": 4,
+    "total": 4,
+    "createdAt": "2026-08-21T09:09:22.734Z"
+  },
+  {
+    "orderId": "AM-MT2QC1MW",
+    "tableNumber": null,
+    "items": [
+      {
+        "productId": "sh2",
+        "name": "شاورما لحم",
+        "sizeLabel": "كبير",
+        "extras": [],
+        "qty": 1,
+        "unitPrice": 6.75,
+        "lineTotal": 6.75
+      }
+    ],
+    "subtotal": 6.75,
+    "total": 6.75,
+    "createdAt": "2026-08-21T09:11:02.217Z"
+  }
+]
