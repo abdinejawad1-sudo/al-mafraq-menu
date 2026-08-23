@@ -122,25 +122,28 @@
   </main>
 
 </div>
-<!-- ============ WELCOME POPUP - جديدنا بروستد ============ -->
+<!-- ============ WELCOME POPUP ============ -->
 <div class="overlay" id="welcomeOverlay">
   <div class="welcome-card">
     <button class="wc-close" id="welcomeClose" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
-    <div class="wc-thumb thumb">
-      <img src="/images/products/crispy-chicken.jpg" alt="بروستد" style="width:100%;height:100%;object-fit:cover;">
+    
+    <!-- صورة المنتج في الأعلى (مثل الكروت العادية) -->
+    <div class="wc-thumb">
+      <img src="images/products/welcompopup.webp" alt="مشاوي المفرق" style="width:100%;height:100%;object-fit:cover;">
     </div>
+    
+    <!-- محتوى البطاقة في الأسفل -->
     <div class="wc-body">
-      <span class="eyebrow">🔥 جديدنا</span>
-      <h3>بروستد</h3>
-      <p class="ds">دجاج مقرمش طازج، متبل بخلطة سرية من البهارات، مقلي حتى الذهبية المقرمشة. يقدم مع بطاطا مقلية، صوص الثوم، ومخلل.</p>
+      <span class="eyebrow">جديدنا</span>
+      <h3>قالب جاتو بس شاورما!</h3>
+      <p class="ds">قالب شاورما يحتوي على البطاطا و شرائح الشاورما على الوجه </p>
       <div class="wc-row">
-        <span class="wc-price">6.50$</span>
-        <button class="wc-cta" id="welcomeCta">📋 اكتشف القائمة</button>
+        <span class="wc-price">1000</span>
+        <button class="wc-cta" id="welcomeCta">القائمة الكاملة</button>
       </div>
     </div>
   </div>
 </div>
-
 <!-- ============ PRODUCT SHEET ============ -->
 <div class="overlay" id="productOverlay">
   <div class="sheet" id="productSheet">
@@ -175,7 +178,7 @@
       <div style="height:14px"></div>
     </div>
     <div class="sheet-footer">
-      <button class="btn btn-primary" id="pAddCart">🛒 أضف إلى السلة — <span class="amt" id="pTotalAmt">$0.00</span></button>
+      <button class="btn btn-primary" id="pAddCart">🛒 أضف إلى السلة — <span class="amt" id="pTotalAmt">0.00</span></button>
       <button class="btn btn-outline" id="pOrderNow">اطلب الآن</button>
     </div>
   </div>
@@ -207,7 +210,7 @@
       <span class="cbi-badge" id="cbiBadge">0</span>
       <span class="lbl">عرض الطلب</span>
     </div>
-    <div class="cbi-right"><span id="cbiTotal">$0.00</span><svg><use href="#i-chevron"/></svg></div>
+    <div class="cbi-right"><span id="cbiTotal">0.00</span><svg><use href="#i-chevron"/></svg></div>
   </div>
 </div>
 

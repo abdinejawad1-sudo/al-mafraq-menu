@@ -2,7 +2,7 @@
   "use strict";
 
   /* ============ RUNTIME CONFIG ============ */
-  var CURRENCY = "$";
+  var CURRENCY = "";
   var CATEGORIES = [];
   var PICKS = [];
 
@@ -13,7 +13,7 @@
 
   /* ============ HELPERS ============ */
   function fmt(n) {
-    return CURRENCY + n.toFixed(2);
+    return CURRENCY + n.toFixed(0);
   }
   function $(sel) {
     return document.querySelector(sel);
@@ -757,7 +757,7 @@ function renderCart() {
         thumbContent = '<img src="' + pr.image + '" alt="' + pr.name + '" style="width:100%;height:100%;object-fit:cover;">';
       }
       var fromPrice = pr.sizes[0].price;
-      var priceLabel = pr.sizes.length > 1 ? "<span>من</span> " + fmt(fromPrice) : fmt(fromPrice);
+      var priceLabel = pr.sizes.length > 1 ? "<span>من</span> " + fmt(from) : fmt(fromPrice);
       var catNames = {
         'sandwiches': 'سندويشات',
         'snacks-burgers': 'سناك و برغر',
@@ -808,7 +808,7 @@ function renderCart() {
       .then(function (results) {
         var config = results[0], menu = results[1];
         console.log("✅ تم تحميل البيانات بنجاح");
-        CURRENCY = config.currency || menu.currency || "$";
+        CURRENCY = config.currency || menu.currency || "";
         CATEGORIES = menu.categories || [];
         PICKS = menu.picks || [];
 

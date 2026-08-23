@@ -2,7 +2,7 @@
  * Al Mafraq — بيانات القائمة
  */
 
-const CURRENCY = "$";
+const CURRENCY = "";
 
 function P(id, name, desc, sizes, extras, image) {
   return {
@@ -57,10 +57,11 @@ const categories = [
             "شاورما دجاج",
             "فخذ دجاج متبل، صلصة ثوم، مخلل وبطاطا مقلية ملفوفة في خبز الصاج.",
             [
-              { label: "صغير", price: 4.0 },
-              { label: "وسط", price: 5.0 },
-              { label: "كبير", price: 6.0 }
-            ],
+              { label: "صغير", price: 200 },
+              { label: "وسط", price: 300 },
+              { label: "كبير", price: 450},
+              { label: "كومبو", price: 450},
+             ],
             STD_EXTRAS,
             "/images/products/products (4).webp"
           ),
@@ -69,9 +70,9 @@ const categories = [
             "شاورما لحم",
             "لحم بقري مشوي ببطء، طحينية، بصل سوماق وبقدونس ملفوفة في خبز الصاج.",
             [
-              { label: "صغير", price: 4.5 },
-              { label: "وسط", price: 5.5 },
-              { label: "كبير", price: 6.75 }
+              { label: "صغير", price: 400},
+              { label: "كبير", price: 600 },
+              { label: "كومبو", price: 450},
             ],
             STD_EXTRAS,
             "/images/products/products (3).webp"
@@ -83,7 +84,8 @@ const categories = [
             [
               { label: "صغير", price: 5.5 },
               { label: "وسط", price: 6.5 },
-              { label: "كبير", price: 7.75 }
+              { label: "كبير", price: 7.75 },
+              { label: "كومبو", price: 450},
             ],
             STD_EXTRAS,
             "/images/products/prd (3).webp"
@@ -216,7 +218,9 @@ const categories = [
             "قرص لحم مشوي، خس، طماطم وصلصة المنزل على خبز البريوش.",
             [
               { label: "عادي", price: 5.0 },
-              { label: "كبير", price: 6.5 }
+              { label: "كبير", price: 6.5 },
+              { label:"سبيشل",price:650},
+              { label: "كومبو", price: 450},
             ],
             BURGER_EXTRAS,
             "/images/products/products (2).webp"
@@ -227,7 +231,9 @@ const categories = [
             "قرص لحم كلاسيك مغطى بجبنة الشيدر الذائبة.",
             [
               { label: "عادي", price: 5.5 },
-              { label: "كبير", price: 7.0 }
+              { label: "كبير", price: 7.0 },
+              { label:"سبيشل",price:700},
+              { label: "كومبو", price: 450},
             ],
             BURGER_EXTRAS,
             "/images/products/products (1).webp"
@@ -238,7 +244,9 @@ const categories = [
             "قرصان من اللحم، جبنة مزدوجة، مخلل وصلصة خاصة.",
             [
               { label: "عادي", price: 7.0 },
-              { label: "كبير", price: 8.5 }
+              { label: "كبير", price: 8.5 },
+              { label:"سبيشل",price:700},
+              { label: "كومبو", price: 450},
             ],
             BURGER_EXTRAS,
             "/images/products/products (5).webp"
@@ -249,7 +257,8 @@ const categories = [
             "قرص لحم، بيض مقلي، جبنة، بصل كراميل وصلصة مدخنة.",
             [
               { label: "عادي", price: 7.5 },
-              { label: "كبير", price: 9.0 }
+              { label: "كبير", price: 9.0 },
+              { label:"سبيشل",price:700},
             ],
             BURGER_EXTRAS,
             "/images/products/snack (2).webp"
@@ -260,7 +269,8 @@ const categories = [
             "قرص لحم، بيض مقلي، جبنة، بصل كراميل وصلصة مدخنة.",
             [
               { label: "عادي", price: 7.5 },
-              { label: "كبير", price: 9.0 }
+              { label: "كبير", price: 9.0 },
+              { label:"سبيشل",price:700},
             ],
             BURGER_EXTRAS,
             "/images/products/snack (3).webp"
@@ -318,7 +328,8 @@ const categories = [
             "ذهبية ومقرمشة، مملحة بخفة.",
             [
               { label: "عادي", price: 2.5 },
-              { label: "كبير", price: 3.5 }
+              { label: "كبير", price: 3.5 },
+              { label:"سبيشل",price:700},
             ],
             SNACK_EXTRAS,
             "/images/products/prd (1).webp"
@@ -329,7 +340,8 @@ const categories = [
             "بطاطا مقلية محمّلة بالجبنة الذائبة الدافئة.",
             [
               { label: "عادي", price: 3.5 },
-              { label: "كبير", price: 4.5 }
+              { label: "كبير", price: 4.5 },
+              { label:"سبيشل",price:700},
             ],
             SNACK_EXTRAS,
             "/images/products/prd (2).webp"
@@ -340,7 +352,8 @@ const categories = [
             "حلقات بصل مقرمشة مغطاة بالخليط.",
             [
               { label: "عادي", price: 3.0 },
-              { label: "كبير", price: 4.0 }
+              { label: "كبير", price: 4.0 },
+              { label:"سبيشل",price:700},
             ],
             SNACK_EXTRAS,
             "/images/products/snack (5).webp"
@@ -350,7 +363,8 @@ const categories = [
             "twister",
             "موزاريلا مغطاة بالبقسماط، مقلية حتى الذوبان.",
             [
-              { label: "عادي", price: 3.75 }
+              { label: "عادي", price: 3.75 },
+              { label:"سبيشل",price:700},
             ],
             SNACK_EXTRAS,
             "/images/products/snack (6).webp"
@@ -360,7 +374,8 @@ const categories = [
             "زنجر",
             "موزاريلا مغطاة بالبقسماط، مقلية حتى الذوبان.",
             [
-              { label: "عادي", price: 3.75 }
+              { label: "عادي", price: 3.75 },
+              { label:"سبيشل",price:700},
             ],
             SNACK_EXTRAS,
             "/images/products/snack (7).webp"
@@ -370,7 +385,8 @@ const categories = [
             "فرانسيسكو",
             "موزاريلا مغطاة بالبقسماط، مقلية حتى الذوبان.",
             [
-              { label: "عادي", price: 3.75 }
+              { label: "عادي", price: 3.75 },
+              { label:"سبيشل",price:700},
             ],
             SNACK_EXTRAS,
             "/images/products/snack (4).webp"
@@ -380,7 +396,8 @@ const categories = [
             "boneless",
             "موزاريلا مغطاة بالبقسماط، مقلية حتى الذوبان.",
             [
-              { label: "عادي", price: 3.75 }
+              { label: "عادي", price: 3.75 },
+              { label:"سبيشل",price:700},
             ],
             SNACK_EXTRAS,
             "/images/products/snack (1).webp"
@@ -434,10 +451,21 @@ const categories = [
             ],
             STD_EXTRAS,
             "/images/products/wajbe (2).webp"
+          ),
+           P(
+            "sm4",
+            "قالب شاورما",
+            "قالب شاورما يحتوي على البطاطا و شرائح الشاورما على الوجه السعر حسب الحجم",
+            [
+              { label: "عادي", price: 8.0 },
+              { label: "كبير", price: 9.25 }
+            ],
+            STD_EXTRAS,
+            "/images/products/welcompopup.webp"
           )
         ]
       },
-      {
+      /*{
         id: "crispy-meals",
         name: "كرسبي",
         icon: "",
@@ -452,7 +480,7 @@ const categories = [
             ],
             STD_EXTRAS,
             "/images/products/wajbe (4).webp"
-          )
+          
          /* P(
             "crm2",
             "وجبة مقرمش حار",
@@ -463,9 +491,9 @@ const categories = [
             ],
             STD_EXTRAS,
             "/images/products/meal-crispy-spicy.jpg"
-          )*/
+          )
         ]
-      },
+      } */
      /* {
         id: "tawook-meals",
         name: "وجبات تاووق",

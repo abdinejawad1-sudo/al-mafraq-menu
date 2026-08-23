@@ -99,7 +99,7 @@ function round2(n) {
 }
 
 function fmt(n) {
-  return CURRENCY + n.toFixed(2);
+  return CURRENCY + ل.ل;
 }
 
 function buildWhatsAppMessage({ orderId, tableNumber, items, total }) {
