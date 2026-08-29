@@ -43,11 +43,11 @@ const SNACK_EXTRAS = [
 const categories = [
   {
     id: "sandwiches",
-    name: "سندويشات",
+    name: "شاورما",
     icon: "",
     image: "/images/products/foodbackg (4).webp",
-    desc: "ملفوفة طازجة، مشوية حسب الطلب.",
-    tagline: "ملفوفة طازجة في خبز الصاج أو خبز محمص — اختر حجمك.",
+    desc: "سندويشات شاورما مميزة.نكهة تأخذك لمكان آخر",
+    tagline: "سندويشات شاورما مميزة.نكهة تأخذك لمكان آخر",
 
     subcats: [
       {
@@ -59,12 +59,12 @@ const categories = [
           P(
             "sh1",
             "شاورما دجاج",
-            "فخذ دجاج متبل، صلصة ثوم، مخلل وبطاطا مقلية ملفوفة في خبز الصاج.",
+            "شاورما دجاج طرية ومتتبّلة بتوابل مميزة، تُحضّر بعناية وتُقدّم مع إضافات لذيذة تمنحك نكهة شهية في كل لقمة.",
             [
-              { label: "صغير", price: 2.0 },
-              { label: "وسط", price: 3.0 },
-              { label: "كبير", price: 4.5 },
-              { label: "كومبو", price: 4.5 }
+              { label: "صغير", price: 200},
+              { label: "وسط", price: 300 },
+              { label: "كبير", price: 450 }
+              
             ],
             STD_EXTRAS,
             "/images/products/products (4).webp"
@@ -73,11 +73,11 @@ const categories = [
           P(
             "sh2",
             "شاورما لحم",
-            "لحم بقري مشوي ببطء، طحينية، بصل سوماق وبقدونس ملفوفة في خبز الصاج.",
+            "شرائح لحم طرية ومتتبّلة بتوابل غنية، مشوية بعناية لتمنحك نكهة أصيلة ومميزة في كل لقمة.",
             [
-              { label: "صغير", price: 4.0 },
-              { label: "كبير", price: 6.0 },
-              { label: "كومبو", price: 4.5 }
+              { label: "صغير", price: 400},
+              { label: "كبير", price: 600 }
+              
             ],
             STD_EXTRAS,
             "/images/products/products (3).webp"
@@ -85,12 +85,10 @@ const categories = [
 
           P(
             "sh3",
-            "شاورما خاصة",
-            "لحم مزدوج، صلصة ثوم إضافية، جبنة وبطاطا مقلية مدمجة بالداخل.",
+            "شاورما تركية",
+            "شاورما على الطريقة التركية، شرائح لحم متبّلة بتوابل مميزة ومشوية بعناية لتمنحك مذاقًا غنيًا وأصيلًا.",
             [
-              { label: "صغير", price: 5.5 },
-              { label: "وسط", price: 6.5 },
-              { label: "كبير", price: 7.75 },
+              { label: "عادي", price: 500 },
               { label: "كومبو", price: 4.5 }
             ],
             STD_EXTRAS,
@@ -110,7 +108,7 @@ const categories = [
     name: "سناك و برغر",
     icon: "",
     image: "/images/products/foodbackg (1).webp",
-    desc: "مكدسة، ومتبلة.",
+    desc: "أكلات سريعة",
     tagline: "أقراص لحم مفرومة وقطع ذهبية — اصنعها بطريقتك.",
 
     subcats: [
@@ -123,12 +121,12 @@ const categories = [
           P(
             "bb1",
             "برغر لحم كلاسيك",
-            "قرص لحم مشوي، خس، طماطم وصلصة المنزل على خبز البريوش.",
+            "برغر لحم بقري طري ومشوي بعناية، بنكهة غنية ومذاق شهي في كل لقمة.",
             [
-              { label: "عادي", price: 5.0 },
-              { label: "كبير", price: 6.5 },
-              { label: "سبيشل", price: 6.5 },
-              { label: "كومبو", price: 4.5 }
+              { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             BURGER_EXTRAS,
             "/images/products/products (2).webp"
@@ -137,12 +135,12 @@ const categories = [
           P(
             "bb2",
             "برغر بالجبنة",
-            "قرص لحم كلاسيك مغطى بجبنة الشيدر الذائبة.",
+            "برغر لحم شهي مع جبنة ذائبة، محضّر بعناية ليمنحك مذاقًا غنيًا ولذيذًا في كل لقمة.",
             [
-              { label: "عادي", price: 5.5 },
-              { label: "كبير", price: 7.0 },
-              { label: "سبيشل", price: 7.0 },
-              { label: "كومبو", price: 4.5 }
+             { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             BURGER_EXTRAS,
             "/images/products/products (1).webp"
@@ -153,10 +151,10 @@ const categories = [
             "برغر مزدوج",
             "قرصان من اللحم، جبنة مزدوجة، مخلل وصلصة خاصة.",
             [
-              { label: "عادي", price: 7.0 },
-              { label: "كبير", price: 8.5 },
-              { label: "سبيشل", price: 7.0 },
-              { label: "كومبو", price: 4.5 }
+            { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             BURGER_EXTRAS,
             "/images/products/products (5).webp"
@@ -165,11 +163,12 @@ const categories = [
           P(
             "bb4",
             "ماشروم برغر",
-            "قرص لحم، بيض مقلي، جبنة، بصل كراميل وصلصة مدخنة.",
+            "برغر لحم شهي مع الفطر، محضّر بعناية ليمنحك مذاقًا غنيًا ولذيذًا في كل لقمة.",
             [
-              { label: "عادي", price: 7.5 },
-              { label: "كبير", price: 9.0 },
-              { label: "سبيشل", price: 7.0 }
+              { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             BURGER_EXTRAS,
             "/images/products/snack (2).webp"
@@ -178,11 +177,12 @@ const categories = [
           P(
             "bb5",
             "ليبانيز برغر",
-            "قرص لحم، بيض مقلي، جبنة، بصل كراميل وصلصة مدخنة.",
+            "قرص لحم، محضر على الطريقة",
             [
-              { label: "عادي", price: 7.5 },
-              { label: "كبير", price: 9.0 },
-              { label: "سبيشل", price: 7.0 }
+              { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             BURGER_EXTRAS,
             "/images/products/snack (3).webp"
@@ -201,11 +201,12 @@ const categories = [
           P(
             "sn1",
             "فاهيتا",
-            "ذهبية ومقرمشة، مملحة بخفة.",
+            "دجاج,فليفلة,بصل و افوكا محضرة بعناية .شهية و طازجة",
             [
-              { label: "عادي", price: 2.5 },
-              { label: "كبير", price: 3.5 },
-              { label: "سبيشل", price: 7.0 }
+            { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             SNACK_EXTRAS,
             "/images/products/prd (1).webp"
@@ -214,11 +215,12 @@ const categories = [
           P(
             "sn2",
             "شكن ساب",
-            "بطاطا مقلية محمّلة بالجبنة الذائبة الدافئة.",
+            "دجاج,خس,درةوصوص المطعم.محضر بطريقة مميزة ",
             [
-              { label: "عادي", price: 3.5 },
-              { label: "كبير", price: 4.5 },
-              { label: "سبيشل", price: 7.0 }
+              { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             SNACK_EXTRAS,
             "/images/products/prd (2).webp"
@@ -227,11 +229,12 @@ const categories = [
           P(
             "sn3",
             "فيلاديفيا",
-            "حلقات بصل مقرمشة مغطاة بالخليط.",
+            "شرائح اللحم مع الجبن و الافوكا.شهية و مميزة",
             [
-              { label: "عادي", price: 3.0 },
-              { label: "كبير", price: 4.0 },
-              { label: "سبيشل", price: 7.0 }
+          { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             SNACK_EXTRAS,
             "/images/products/snack (5).webp"
@@ -240,10 +243,12 @@ const categories = [
           P(
             "sn4",
             "Twister",
-            "موزاريلا مغطاة بالبقسماط، مقلية حتى الذوبان.",
+            "دجاج مقلي مع الخس و الدرة و صوص مميو يعطيك طعم جديد و مميو",
             [
-              { label: "عادي", price: 3.75 },
-              { label: "سبيشل", price: 7.0 }
+              { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             SNACK_EXTRAS,
             "/images/products/snack (6).webp"
@@ -252,10 +257,12 @@ const categories = [
           P(
             "sn5",
             "زنجر",
-            "موزاريلا مغطاة بالبقسماط، مقلية حتى الذوبان.",
+            "قطعة دجاج مقلية منبلة بأطيب النكهات بندورة وخس   وشرائح الجبن",
             [
-              { label: "عادي", price: 3.75 },
-              { label: "سبيشل", price: 7.0 }
+              { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             SNACK_EXTRAS,
             "/images/products/snack (7).webp"
@@ -264,10 +271,12 @@ const categories = [
           P(
             "sn6",
             "فرانسيسكو",
-            "موزاريلا مغطاة بالبقسماط، مقلية حتى الذوبان.",
+            "دجاج و كبيس و خس و درة و صوص .طعم مميز و شهي ",
             [
-              { label: "عادي", price: 3.75 },
-              { label: "سبيشل", price: 7.0 }
+             { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             SNACK_EXTRAS,
             "/images/products/snack (4).webp"
@@ -276,10 +285,12 @@ const categories = [
           P(
             "sn7",
             "Boneless",
-            "موزاريلا مغطاة بالبقسماط، مقلية حتى الذوبان.",
+            "دجاج مقلي و متبل تتبيلة مميزة و جبن و بطاطا",
             [
-              { label: "عادي", price: 3.75 },
-              { label: "سبيشل", price: 7.0 }
+              { label: "عادي", price: 500},
+              
+              { label: "سبيشل", price: 650 },
+              { label: "كومبو", price: 800 }
             ],
             SNACK_EXTRAS,
             "/images/products/snack (1).webp"
@@ -298,8 +309,8 @@ const categories = [
     name: "وجبات كاملة",
     icon: "",
     image: "/images/products/foodbackg (3).webp",
-    desc: "طبق كامل، بدون تنازلات.",
-    tagline: "ساندويش، بطاطا مقلية مقرمشة ومشروب غازي — الطبق الكامل.",
+    desc: " تُحضّر بعناية وتُقدّم مع إضافات لذيذة تمنحك نكهة شهية في كل لقمة.",
+    tagline: " تُحضّر بعناية وتُقدّم مع إضافات لذيذة تمنحك نكهة شهية في كل لقمة.",
 
     subcats: [
       {
@@ -313,7 +324,7 @@ const categories = [
             "وجبة شاورما دجاج",
             "ساندويش شاورما دجاج مع بطاطا مقلية مقرمشة ومشروب غازي.",
             [
-              { label: "عادي", price: 7.5 },
+              { label: "عادي", price: 500},
               { label: "كبير", price: 8.75 }
             ],
             STD_EXTRAS,
@@ -325,7 +336,7 @@ const categories = [
             "وجبة شاورما لحم",
             "ساندويش شاورما لحم مع بطاطا مقلية مقرمشة ومشروب غازي.",
             [
-              { label: "عادي", price: 8.0 },
+              { label: "عادي", price: 800},
               { label: "كبير", price: 9.25 }
             ],
             STD_EXTRAS,
@@ -335,9 +346,9 @@ const categories = [
           P(
             "sm3",
             "وجبة ميكس",
-            "ساندويش شاورما لحم مع بطاطا مقلية مقرمشة ومشروب غازي.",
+            "ساندويش شاورما لحم و دجاج مع بطاطا مقلية مقرمشة ومشروب غازي.",
             [
-              { label: "عادي", price: 8.0 },
+              { label: "عادي", price: 650 },
               { label: "كبير", price: 9.25 }
             ],
             STD_EXTRAS,
@@ -349,7 +360,7 @@ const categories = [
             "قالب شاورما",
             "قالب شاورما يحتوي على البطاطا وشرائح الشاورما على الوجه، السعر حسب الحجم.",
             [
-              { label: "عادي", price: 8.0 },
+              { label: "عادي", price: 500},
               { label: "كبير", price: 9.25 }
             ],
             STD_EXTRAS,
@@ -384,8 +395,8 @@ const categories = [
             "بيبسي",
             "كولا كلاسيكية، تُقدم باردة جداً.",
             [
-              { label: "علبة", price: 1.5 },
-              { label: "قارورة ١.٥ لتر", price: 3.0 }
+              { label: "علبة", price: 100 },
+              { label: "قارورة ١.٥ لتر", price: 150 }
             ],
             [],
             "/images/products/drink1 (1).webp"
@@ -396,8 +407,8 @@ const categories = [
             "ميرندا",
             "مشروب برتقال فوار.",
             [
-              { label: "علبة", price: 1.5 },
-              { label: "قارورة ١.٥ لتر", price: 3.0 }
+              { label: "علبة", price: 100 },
+              { label: "قارورة ١.٥ لتر", price: 150}
             ],
             [],
             "/images/products/drink1 (4).webp"
@@ -408,8 +419,8 @@ const categories = [
             "سفن أب",
             "مشروب ليمون-لايم منعش.",
             [
-              { label: "علبة", price: 1.5 },
-              { label: "قارورة ١.٥ لتر", price: 3.0 }
+              { label: "علبة", price: 100 },
+              { label: "قارورة ١.٥ لتر", price: 150 }
             ],
             [],
             "/images/products/drink1 (5).webp"

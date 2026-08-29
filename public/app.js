@@ -2,7 +2,7 @@
   "use strict";
 
   /* ============ RUNTIME CONFIG ============ */
-  var CURRENCY = "";
+  var CURRENCY = "ل.ل ";
   var CATEGORIES = [];
   var PICKS = [];
 
@@ -363,105 +363,99 @@
     if (viewOrderLabel) viewOrderLabel.textContent = "عرض الطلب";
   }
 
-function renderCart() {
-  var body = $("#cartBody");
-  var footer = $("#cartFooter");
-  var itemLabel = cartCount() === 1 ? "عنصر" : "عناصر";
-  $("#cartCountLabel").textContent = cartCount() + ' ' + itemLabel;
+  function renderCart() {
+    var body = $("#cartBody");
+    var footer = $("#cartFooter");
+    var itemLabel = cartCount() === 1 ? "عنصر" : "عناصر";
+    $("#cartCountLabel").textContent = cartCount() + ' ' + itemLabel;
 
-  if (!state.cart.length) {
-    body.innerHTML = '<div class="cart-empty"><div class="mark"><svg class="mark" viewBox="0 0 100 100"><use href="#i-star"/></svg></div><p>سلتك فارغة.<br>أضف شيئاً لذيذاً للبدء</p></div>';
-    footer.style.display = "none";
-    return;
-  }
-  footer.style.display = "flex";
-
-  var itemsHtml = '<div class="cart-items">';
-  state.cart.forEach(function (item) {
-    var extrasStr = item.extras.length ? item.extras.map(function (e) { return e.label; }).join(", ") : "";
-    
-    // ===== عرض الصورة بدلاً من الأيقونة =====
-    var thumbContent = '';
-    // البحث عن المنتج للحصول على الصورة
-    var found = findProduct(item.productId);
-    if (found && found.product.image && found.product.image.trim() !== "") {
-      thumbContent = '<img src="' + found.product.image + '" alt="' + item.name + '" style="width:100%;height:100%;object-fit:cover;">';
-    } else {
-      thumbContent = '<svg><use href="#' + item.subIcon + '"/></svg>';
+    if (!state.cart.length) {
+      body.innerHTML = '<div class="cart-empty"><div class="mark"><svg class="mark" viewBox="0 0 100 100"><use href="#i-star"/></svg></div><p>سلتك فارغة.<br>أضف شيئاً لذيذاً للبدء</p></div>';
+      footer.style.display = "none";
+      return;
     }
-    
-    itemsHtml +=
-      '<div class="cart-item" data-uid="' + item.uid + '">' +
-      '<div class="thumb">' + thumbContent + '</div>' +
-      '<div class="ci-body">' +
-      '<div class="ci-top"><span class="nm">' + item.name + '</span><span class="lp">' + fmt(item.unitPrice * item.qty) + '</span></div>' +
-      '<div class="ci-meta">' + item.sizeLabel + (extrasStr ? " · " + extrasStr : "") + '</div>' +
-      '<div class="ci-actions">' +
-      '<div class="ci-stepper">' +
-      '<button class="ci-minus" aria-label="تقليل الكمية">−</button>' +
-      '<span>' + item.qty + '</span>' +
-      '<button class="ci-plus" aria-label="زيادة الكمية">+</button>' +
-      '</div>' +
-      '<div class="ci-links"><button class="ci-edit">تعديل</button><button class="ci-remove">حذف</button></div>' +
-      '</div>' +
-      '</div>' +
-      '</div>';
-  });
-  itemsHtml += "</div>";
+    footer.style.display = "flex";
 
-  // ❌ تم حذف خانة رقم الطاولة (table-field)
-
-  var sub = cartSubtotal();
-  var summaryHtml =
-    '<div class="cart-summary">' +
-    '<div class="sum-row"><span>المجموع الفرعي</span><span>' + fmt(sub) + '</span></div>' +
-    '<div class="sum-row total"><span>المجموع الكلي</span><span class="amt">' + fmt(sub) + '</span></div>' +
-    '</div>';
-
-  body.innerHTML = itemsHtml + summaryHtml;
-  $("#cartTotalAmt").textContent = fmt(sub);
-
-  // ===== تحديث نصوص الأزرار في أسفل السلة =====
-  var whatsappBtn = document.querySelector("#whatsappBtn");
-  if (whatsappBtn) {
-    var icon = whatsappBtn.querySelector('svg');
-    whatsappBtn.innerHTML = '';
-    if (icon) whatsappBtn.appendChild(icon);
-    whatsappBtn.appendChild(document.createTextNode(' اطلب عبر واتساب'));
-  }
-  
-  var placeBtn = document.getElementById("placeOrderBtn");
-  if (placeBtn) {
-    var amtSpan = placeBtn.querySelector('.amt');
-    placeBtn.innerHTML = '';
-    var textSpan = document.createElement('span');
-    textSpan.textContent = 'أرسل الطلب — ';
-    placeBtn.appendChild(textSpan);
-    if (amtSpan) {
-      placeBtn.appendChild(amtSpan);
-    } else {
-      var newAmt = document.createElement('span');
-      newAmt.className = 'amt';
-      newAmt.textContent = fmt(sub);
-      placeBtn.appendChild(newAmt);
-    }
-  }
-
-  // ===== تحديث عنوان السلة =====
-  var cartTitle = document.querySelector('.cart-head h2');
-  if (cartTitle) cartTitle.textContent = "طلبك";
-
-  $all(".cart-item").forEach(function (row) {
-    var uidVal = row.getAttribute("data-uid");
-    row.querySelector(".ci-plus").addEventListener("click", function () { changeQty(uidVal, 1); });
-    row.querySelector(".ci-minus").addEventListener("click", function () { changeQty(uidVal, -1); });
-    row.querySelector(".ci-edit").addEventListener("click", function () {
-      var item = state.cart.filter(function (i) { return i.uid === uidVal; })[0];
-      if (item) { closeOverlay("cartOverlay"); setTimeout(function () { openProduct(item.productId, uidVal); }, 180); }
+    var itemsHtml = '<div class="cart-items">';
+    state.cart.forEach(function (item) {
+      var extrasStr = item.extras.length ? item.extras.map(function (e) { return e.label; }).join(", ") : "";
+      
+      var thumbContent = '';
+      var found = findProduct(item.productId);
+      if (found && found.product.image && found.product.image.trim() !== "") {
+        thumbContent = '<img src="' + found.product.image + '" alt="' + item.name + '" style="width:100%;height:100%;object-fit:cover;">';
+      } else {
+        thumbContent = '<svg><use href="#' + item.subIcon + '"/></svg>';
+      }
+      
+      itemsHtml +=
+        '<div class="cart-item" data-uid="' + item.uid + '">' +
+        '<div class="thumb">' + thumbContent + '</div>' +
+        '<div class="ci-body">' +
+        '<div class="ci-top"><span class="nm">' + item.name + '</span><span class="lp">' + fmt(item.unitPrice * item.qty) + '</span></div>' +
+        '<div class="ci-meta">' + item.sizeLabel + (extrasStr ? " · " + extrasStr : "") + '</div>' +
+        '<div class="ci-actions">' +
+        '<div class="ci-stepper">' +
+        '<button class="ci-minus" aria-label="تقليل الكمية">−</button>' +
+        '<span>' + item.qty + '</span>' +
+        '<button class="ci-plus" aria-label="زيادة الكمية">+</button>' +
+        '</div>' +
+        '<div class="ci-links"><button class="ci-edit">تعديل</button><button class="ci-remove">حذف</button></div>' +
+        '</div>' +
+        '</div>' +
+        '</div>';
     });
-    row.querySelector(".ci-remove").addEventListener("click", function () { removeItem(uidVal); });
-  });
-}
+    itemsHtml += "</div>";
+
+    var sub = cartSubtotal();
+    var summaryHtml =
+      '<div class="cart-summary">' +
+      '<div class="sum-row"><span>المجموع الفرعي</span><span>' + fmt(sub) + '</span></div>' +
+      '<div class="sum-row total"><span>المجموع الكلي</span><span class="amt">' + fmt(sub) + '</span></div>' +
+      '</div>';
+
+    body.innerHTML = itemsHtml + summaryHtml;
+    $("#cartTotalAmt").textContent = fmt(sub);
+
+    var whatsappBtn = document.querySelector("#whatsappBtn");
+    if (whatsappBtn) {
+      var icon = whatsappBtn.querySelector('svg');
+      whatsappBtn.innerHTML = '';
+      if (icon) whatsappBtn.appendChild(icon);
+      whatsappBtn.appendChild(document.createTextNode(' اطلب عبر واتساب'));
+    }
+    
+    var placeBtn = document.getElementById("placeOrderBtn");
+    if (placeBtn) {
+      var amtSpan = placeBtn.querySelector('.amt');
+      placeBtn.innerHTML = '';
+      var textSpan = document.createElement('span');
+      textSpan.textContent = 'أرسل الطلب — ';
+      placeBtn.appendChild(textSpan);
+      if (amtSpan) {
+        placeBtn.appendChild(amtSpan);
+      } else {
+        var newAmt = document.createElement('span');
+        newAmt.className = 'amt';
+        newAmt.textContent = fmt(sub);
+        placeBtn.appendChild(newAmt);
+      }
+    }
+
+    var cartTitle = document.querySelector('.cart-head h2');
+    if (cartTitle) cartTitle.textContent = "طلبك";
+
+    $all(".cart-item").forEach(function (row) {
+      var uidVal = row.getAttribute("data-uid");
+      row.querySelector(".ci-plus").addEventListener("click", function () { changeQty(uidVal, 1); });
+      row.querySelector(".ci-minus").addEventListener("click", function () { changeQty(uidVal, -1); });
+      row.querySelector(".ci-edit").addEventListener("click", function () {
+        var item = state.cart.filter(function (i) { return i.uid === uidVal; })[0];
+        if (item) { closeOverlay("cartOverlay"); setTimeout(function () { openProduct(item.productId, uidVal); }, 180); }
+      });
+      row.querySelector(".ci-remove").addEventListener("click", function () { removeItem(uidVal); });
+    });
+  }
 
   function changeQty(uidVal, delta) {
     var item = state.cart.filter(function (i) { return i.uid === uidVal; })[0];
@@ -478,7 +472,7 @@ function renderCart() {
   function openCart() { renderCart(); openOverlay("cartOverlay"); }
   $("#cartBarInner").addEventListener("click", openCart);
 
-  /* ============ ORDER ============ */
+  /* ============ ORDER - FIXED WHATSAPP MESSAGE ============ */
   function sendWhatsApp() {
     if (!state.cart.length) return;
 
@@ -487,43 +481,49 @@ function renderCart() {
     var originalLabel = btn2.innerHTML;
     btn2.textContent = "جاري إرسال الطلب…";
 
-    var payload = {
-      tableNumber: state.tableNumber || "",
-      cart: state.cart.map(function (i) {
-        return {
-          productId: i.productId,
-          sizeLabel: i.sizeLabel,
-          extras: i.extras.map(function (e) { return { label: e.label }; }),
-          qty: i.qty
-        };
-      })
-    };
+    // ===== بناء رسالة واتساب مباشرة من السلة =====
+    var message = '🛍️ طلب جديد من المفرق:\n\n';
+    var total = 0;
+    
+    state.cart.forEach(function (item, index) {
+      var itemTotal = item.unitPrice * item.qty;
+      total += itemTotal;
+      
+      message += (index + 1) + ') ' + item.name;
+      if (item.sizeLabel) message += ' (' + item.sizeLabel + ')';
+      message += ' ×' + item.qty;
+      message += ' = ' + itemTotal.toFixed(0) + ' ل.ل\n';
+      
+      if (item.extras && item.extras.length > 0) {
+        var extrasList = item.extras.map(function(e) { return e.label; }).join('، ');
+        message += '   + ' + extrasList + '\n';
+      }
+    });
+    
+    message += '\n💰 المجموع الكلي: ' + total.toFixed(0) + ' ل.ل';
+    
+    // ===== رقم الطلب =====
+    var orderId = 'AM-' + Date.now().toString(36).toUpperCase();
+    message += '\n\n🆔 رقم الطلب: ' + orderId;
+    
+    message += '\n\n🙏 شكراً لاختياركم المفرق!';
 
-    fetch("/api/orders", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) {
-        if (!res.ok) return res.json().then(function (e) { throw new Error(e.error || "فشل إرسال الطلب"); });
-        return res.json();
-      })
-      .then(function (data) {
-        window.open(data.whatsappUrl, "_blank");
-        state.cart = [];
-        saveCart();
-        renderCartBar();
-        closeOverlay("cartOverlay");
-        showToast("✅ تم إرسال الطلب #" + data.orderId);
-      })
-      .catch(function (err) {
-        showToast("❌ " + (err.message || "فشل إرسال الطلب — حاول مرة أخرى"));
-      })
-      .finally(function () {
-        btn1.disabled = false; btn2.disabled = false;
-        btn2.innerHTML = originalLabel;
-      });
+    // ===== إرسال إلى واتساب =====
+    var phone = '+96181424663'; // غيّر إلى رقم المطعم
+    var whatsappUrl = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+    
+    window.open(whatsappUrl, '_blank');
+    
+    state.cart = [];
+    saveCart();
+    renderCartBar();
+    closeOverlay("cartOverlay");
+    showToast("✅ تم إرسال الطلب #" + orderId);
+    
+    btn1.disabled = false; btn2.disabled = false;
+    btn2.innerHTML = originalLabel;
   }
+  
   $("#whatsappBtn").addEventListener("click", sendWhatsApp);
   $("#placeOrderBtn").addEventListener("click", sendWhatsApp);
 
@@ -543,7 +543,7 @@ function renderCart() {
       }
       el.innerHTML =
         '<div class="pick-thumb thumb">' + thumbContent + '</div>' +
-        '<div class="pick-body"><div class="nm">' + pr.name + '</div><div class="pr">من ' + fmt(pr.sizes[0].price) + '</div></div>';
+        '<div class="pick-body"><div class="nm">' + pr.name + '</div><div class="pr">' + fmt(pr.sizes[0].price) + '</div></div>';
       el.addEventListener("click", function (pid) { return function() { 
         console.log("🟢 Pick clicked:", pid);
         openProduct(pid); 
@@ -553,43 +553,41 @@ function renderCart() {
   }
 
   /* ============ RENDER: CATEGORIES ============ */
- function renderCategories() {
-  var grid = $("#catGrid");
-  grid.innerHTML = "";
-  var totalItems = 0;
-  
-  CATEGORIES.forEach(function (cat) {
-    var count = 0;
-    cat.subcats.forEach(function (s) { count += s.products.length; });
-    totalItems += count;
+  function renderCategories() {
+    var grid = $("#catGrid");
+    grid.innerHTML = "";
+    var totalItems = 0;
     
-    var el = document.createElement("button");
-    el.className = "cat-card";
+    CATEGORIES.forEach(function (cat) {
+      var count = 0;
+      cat.subcats.forEach(function (s) { count += s.products.length; });
+      totalItems += count;
+      
+      var el = document.createElement("button");
+      el.className = "cat-card";
+      
+      var imageHtml = '';
+      if (cat.image && cat.image.trim() !== "") {
+        imageHtml = '<img src="' + cat.image + '" alt="' + cat.name + '" class="cat-card-image">';
+      } else {
+        imageHtml = '<div class="icon-box"><svg><use href="#i-plate"/></svg></div>';
+      }
+      
+      el.innerHTML =
+        '<div class="cat-image-wrapper">' + imageHtml + '</div>' +
+        '<h3>' + cat.name + '</h3>' +
+        '<p class="desc">' + cat.desc + '</p>' +
+        '<div class="meta">' +
+          '<span class="n">' + count + ' صنف</span>' +
+          '<svg><use href="#i-chevron"/></svg>' +
+        '</div>';
+      
+      el.addEventListener("click", function (cat) { return function () { openCategory(cat.id); }; }(cat));
+      grid.appendChild(el);
+    });
     
-    // ===== عرض صورة الفئة =====
-    var imageHtml = '';
-    if (cat.image && cat.image.trim() !== "") {
-      imageHtml = '<img src="' + cat.image + '" alt="' + cat.name + '" class="cat-card-image">';
-    } else {
-      imageHtml = '<div class="icon-box"><svg><use href="#i-plate"/></svg></div>';
-    }
-    
-    el.innerHTML =
-      '<div class="cat-image-wrapper">' + imageHtml + '</div>' +
-      '<h3>' + cat.name + '</h3>' +
-      '<p class="desc">' + cat.desc + '</p>' +
-      '<div class="meta">' +
-        '<span class="n">' + count + ' صنف</span>' +
-        '<svg><use href="#i-chevron"/></svg>' +
-      '</div>';
-    // ❌ تم حذف السعر (price-from)
-    
-    el.addEventListener("click", function (cat) { return function () { openCategory(cat.id); }; }(cat));
-    grid.appendChild(el);
-  });
-  
-  $("#catCount").textContent = totalItems + ' صنف في ' + CATEGORIES.length + ' فئات';
-}
+    $("#catCount").textContent = totalItems + ' صنف في ' + CATEGORIES.length + ' فئات';
+  }
 
   /* ============ RENDER: CATEGORY VIEW ============ */
   function openCategory(catId) {
@@ -653,52 +651,50 @@ function renderCart() {
   }
 
   /* ============ RENDER: PRODUCT LIST ============ */
- function renderProductList() {
-  var wrap = $("#productListWrap");
-  wrap.innerHTML = "";
-  state.activeCategory.subcats.forEach(function (sub) {
-    var group = document.createElement("div");
-    group.className = "prod-group";
-    group.id = "group-" + sub.id;
-    var h = document.createElement("h3");
-    h.textContent = sub.name;
-    group.appendChild(h);
-    sub.products.forEach(function (pr) {
-      var row = document.createElement("div");
-      row.className = "prod-row";
-      
-      var thumbContent = '<svg><use href="#i-plate"/></svg>';
-      if (pr.image && pr.image.trim() !== "") {
-        thumbContent = '<img src="' + pr.image + '" alt="' + pr.name + '" loading="lazy">';
-      }
-      
-      var fromPrice = pr.sizes[0].price;
-      var priceLabel = pr.sizes.length > 1 ? "<span>من</span> " + fmt(fromPrice) : fmt(fromPrice);
-      
-      // ❌ تم حذف عرض الأحجام (prod-options) من البطاقة الخارجية
-      
-      row.innerHTML =
-        '<div class="prod-thumb">' + thumbContent + '</div>' +
-        '<div class="prod-info">' +
-        '<div class="nm">' + pr.name + '</div>' +
-        '<div class="ds">' + pr.desc + '</div>' +
-        '<div class="pr">' + priceLabel + '</div>' +
-        '</div>' +
-        '<div class="add-fab" aria-hidden="true"><svg><use href="#i-plus"/></svg></div>';
-      
-      row.addEventListener("click", function(pr) { 
-        return function(e) {
-          e.stopPropagation();
-          console.log("🟢 تم الضغط على المنتج:", pr.id, pr.name);
-          openProduct(pr.id);
-        };
-      }(pr));
-      
-      group.appendChild(row);
+  function renderProductList() {
+    var wrap = $("#productListWrap");
+    wrap.innerHTML = "";
+    state.activeCategory.subcats.forEach(function (sub) {
+      var group = document.createElement("div");
+      group.className = "prod-group";
+      group.id = "group-" + sub.id;
+      var h = document.createElement("h3");
+      h.textContent = sub.name;
+      group.appendChild(h);
+      sub.products.forEach(function (pr) {
+        var row = document.createElement("div");
+        row.className = "prod-row";
+        
+        var thumbContent = '<svg><use href="#i-plate"/></svg>';
+        if (pr.image && pr.image.trim() !== "") {
+          thumbContent = '<img src="' + pr.image + '" alt="' + pr.name + '" loading="lazy">';
+        }
+        
+        var fromPrice = pr.sizes[0].price;
+        var priceLabel = pr.sizes.length > 1 ? "<span>من</span> " + fmt(fromPrice) : fmt(fromPrice);
+        
+        row.innerHTML =
+          '<div class="prod-thumb">' + thumbContent + '</div>' +
+          '<div class="prod-info">' +
+          '<div class="nm">' + pr.name + '</div>' +
+          '<div class="ds">' + pr.desc + '</div>' +
+          '<div class="pr">' + priceLabel + '</div>' +
+          '</div>' +
+          '<div class="add-fab" aria-hidden="true"><svg><use href="#i-plus"/></svg></div>';
+        
+        row.addEventListener("click", function(pr) { 
+          return function(e) {
+            e.stopPropagation();
+            console.log("🟢 تم الضغط على المنتج:", pr.id, pr.name);
+            openProduct(pr.id);
+          };
+        }(pr));
+        
+        group.appendChild(row);
+      });
+      wrap.appendChild(group);
     });
-    wrap.appendChild(group);
-  });
-}
+  }
 
   /* ============ SEARCH ============ */
   var searchOpen = false;
@@ -757,7 +753,7 @@ function renderCart() {
         thumbContent = '<img src="' + pr.image + '" alt="' + pr.name + '" style="width:100%;height:100%;object-fit:cover;">';
       }
       var fromPrice = pr.sizes[0].price;
-      var priceLabel = pr.sizes.length > 1 ? "<span>من</span> " + fmt(from) : fmt(fromPrice);
+      var priceLabel = pr.sizes.length > 1 ? "<span>من</span> " + fmt(fromPrice) : fmt(fromPrice);
       var catNames = {
         'sandwiches': 'سندويشات',
         'snacks-burgers': 'سناك و برغر',
@@ -808,7 +804,7 @@ function renderCart() {
       .then(function (results) {
         var config = results[0], menu = results[1];
         console.log("✅ تم تحميل البيانات بنجاح");
-        CURRENCY = config.currency || menu.currency || "";
+        CURRENCY = config.currency || "ل.ل ";
         CATEGORIES = menu.categories || [];
         PICKS = menu.picks || [];
 
@@ -818,6 +814,9 @@ function renderCart() {
         initWelcome();
         
         console.log("✅ التطبيق جاهز!");
+        console.log("💰 العملة:", CURRENCY);
+        console.log("📦 الفئات:", CATEGORIES.length);
+        console.log("⭐ المختارات:", PICKS.length);
       })
       .catch(function (err) {
         console.error("❌ خطأ في تحميل البيانات:", err);

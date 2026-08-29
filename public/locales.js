@@ -2,14 +2,14 @@
 const translations = {
   ar: {
     // عام
-    "app.name": "Grill house",
+    "app.name": "ع المفرق",
     "app.sub": "مشاوي وسندويشات",
     "app.tagline": "مشوي حسب الطلب. ملفوف، مكدس، أو على طبق — اختيارك",
     "app.open": "مفتوح الآن",
     "app.kitchen": "المطبخ يغلق الساعة ١:٠٠ صباحاً",
     
     // القائمة
-    "menu.chef_picks": "اختيارات الشيف",
+    "menu.chef_picks": "الأكثر طلباً",
     "menu.most_ordered": "الأكثر طلباً",
     "menu.full_menu": "القائمة الكاملة",
     "menu.items": "صنف",

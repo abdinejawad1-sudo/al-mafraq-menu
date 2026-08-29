@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 // Set this to the restaurant's real WhatsApp number (country code, digits only, no + or leading 0).
 // It can also be supplied via the WHATSAPP_NUMBER environment variable at deploy time.
 const WHATSAPP_NUMBER = process.env.WHATSAPP_NUMBER || "96181424663";
-const RESTAURANT_NAME = "Grill house";
+const RESTAURANT_NAME = "ع المفرق";
 
 const ORDERS_FILE = path.join(__dirname, "data", "orders.json");
 
@@ -99,25 +99,118 @@ function round2(n) {
 }
 
 function fmt(n) {
-  return CURRENCY + ل.ل;
+  return `${n} ${CURRENCY}`;
 }
-
-function buildWhatsAppMessage({ orderId, tableNumber, items, total }) {
-  const lines = [`New order — ${RESTAURANT_NAME}`];
-  if (tableNumber) lines.push(`Table: ${tableNumber}`);
-  lines.push("");
-  items.forEach((item, idx) => {
-    const extrasStr = item.extras.length ? item.extras.map((e) => e.label).join(", ") : "";
-    lines.push(`${idx + 1}) ${item.name} (${item.sizeLabel}) x${item.qty}`);
-    if (extrasStr) lines.push(`   + ${extrasStr}`);
-    lines.push(`   ${fmt(item.lineTotal)}`);
+// ============ بناء رسالة واتساب ============
+function buildWhatsAppMessage(order) {
+  console.log('🔍 بناء الرسالة من:', JSON.stringify(order, null, 2));
+  
+  let message = '🛍️ طلب جديد من ع المفرق:\n\n';
+  let total = 0;
+  
+  // جلب العناصر من أماكن مختلفة
+  let items = [];
+  if (order.items && Array.isArray(order.items)) {
+    items = order.items;
+  } else if (order.cart && Array.isArray(order.cart)) {
+    items = order.cart;
+  } else if (order.products && Array.isArray(order.products)) {
+    items = order.products;
+  } else if (typeof order === 'object') {
+    // محاولة استخراج العناصر من الكائن
+    for (let key in order) {
+      if (Array.isArray(order[key]) && order[key].length > 0) {
+        items = order[key];
+        break;
+      }
+    }
+  }
+  
+  if (items.length === 0) {
+    return '⚠️ لا توجد عناصر في الطلب';
+  }
+  
+  items.forEach((item, index) => {
+    // محاولة قراءة السعر من عدة مصادر
+    let price = 0;
+    if (item.price !== undefined && item.price !== null) {
+      price = parseFloat(item.price) || 0;
+    } else if (item.total !== undefined && item.total !== null) {
+      price = parseFloat(item.total) || 0;
+    } else if (item.amount !== undefined && item.amount !== null) {
+      price = parseFloat(item.amount) || 0;
+    } else if (item.unitPrice !== undefined && item.unitPrice !== null) {
+      price = parseFloat(item.unitPrice) || 0;
+    } else if (item.cost !== undefined && item.cost !== null) {
+      price = parseFloat(item.cost) || 0;
+    }
+    
+    // قراءة الكمية
+    let qty = 1;
+    if (item.qty !== undefined && item.qty !== null) {
+      qty = parseInt(item.qty) || 1;
+    } else if (item.quantity !== undefined && item.quantity !== null) {
+      qty = parseInt(item.quantity) || 1;
+    } else if (item.count !== undefined && item.count !== null) {
+      qty = parseInt(item.count) || 1;
+    }
+    
+    const itemTotal = price * qty;
+    total += itemTotal;
+    
+    // قراءة الاسم
+    let name = 'منتج';
+    if (item.name) name = item.name;
+    else if (item.title) name = item.title;
+    else if (item.productName) name = item.productName;
+    else if (item.label) name = item.label;
+    
+    // بناء سطر المنتج
+    message += `${index + 1}) ${name}`;
+    
+    // الحجم
+    if (item.size) message += ` (${item.size})`;
+    else if (item.variant) message += ` (${item.variant})`;
+    else if (item.type) message += ` (${item.type})`;
+    
+    message += ` ×${qty}`;
+    message += ` = ${itemTotal.toFixed(0)} ل.ل\n`;
+    
+    // الإضافات
+    let extras = [];
+    if (item.extras && Array.isArray(item.extras)) {
+      extras = item.extras;
+    } else if (item.toppings && Array.isArray(item.toppings)) {
+      extras = item.toppings;
+    } else if (item.addons && Array.isArray(item.addons)) {
+      extras = item.addons;
+    } else if (item.options && Array.isArray(item.options)) {
+      extras = item.options;
+    }
+    
+    if (extras.length > 0) {
+      message += `   + ${extras.join('، ')}\n`;
+    }
+    
+    // ملاحظات المنتج
+    if (item.note) message += `   📝 ${item.note}\n`;
+    if (item.notes) message += `   📝 ${item.notes}\n`;
   });
-  lines.push("");
-  lines.push(`Total: ${fmt(total)}`);
-  lines.push(`Order ID: ${orderId}`);
-  lines.push("");
-  lines.push("Thank you!");
-  return lines.join("\n");
+  
+  // المجموع الكلي
+  message += `\n💰 المجموع الكلي: ${total.toFixed(0)} ل.ل`;
+  
+  // ملاحظات الطلب
+  if (order.note) message += `\n📝 ملاحظات: ${order.note}`;
+  if (order.notes) message += `\n📝 ملاحظات: ${order.notes}`;
+  
+  // رقم الطلب
+  const orderId = order.orderId || order.id || `AM-${Date.now().toString(36).toUpperCase()}`;
+  message += `\n\n🆔 رقم الطلب: ${orderId}`;
+  
+  message += '\n\n🙏🏻 شكراً لاختياركم ع المفرق';
+  
+  return message;
 }
 
 function readOrders() {
@@ -137,7 +230,4 @@ function appendOrder(order) {
     console.error("Could not persist order:", e.message);
   }
 }
-
-app.listen(PORT, () => {
-  console.log(`Al Mafraq menu server running → http://localhost:${PORT}`);
-});
+module.exports = app;
